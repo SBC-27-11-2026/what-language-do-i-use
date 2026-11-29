@@ -40,6 +40,8 @@ jobs:
         run: tsc
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          path: "."
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
       - name: Deploy to GitHub Pages
