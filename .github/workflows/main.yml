@@ -35,7 +35,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "latest"
-      - run: npm ci
+      - run: npm i -g typescript
       - name: Compile typescript
         run: tsc
       - name: Setup Pages
