@@ -31,19 +31,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "latest"
-      - run: npm i -g typescript
-      - name: Compile typescript
-        run: tsc
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          path: "."
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
