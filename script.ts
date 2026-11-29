@@ -14,3 +14,4 @@ function changing_icon() {
 function main() {
 	changing_icon();
 }
+main();
