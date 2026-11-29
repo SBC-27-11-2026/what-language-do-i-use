@@ -3,7 +3,11 @@ const ICON_TIME = 10_000;
 let icon_num = 0;
 function changing_icon() {
 	setInterval(() => {
-		document.getElementById("icon").href = ICONS[++icon_num % 3];
+        const icon = document.getElementById("icon");
+        if (!(icon instanceof HTMLLinkElement)) {
+            throw TypeError();
+        }
+        icon.href = ICONS[++icon_num % 3];
 	}, ICON_TIME);
 }
 
