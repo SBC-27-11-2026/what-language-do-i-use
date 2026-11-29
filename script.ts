@@ -7,7 +7,7 @@ function changing_icon() {
         if (!(icon instanceof HTMLLinkElement)) {
             throw TypeError();
         }
-        icon.href = ICONS[++icon_num % 3];
+        icon.href = ICONS[++icon_num % 3]!;
 	}, ICON_TIME);
 }
 
