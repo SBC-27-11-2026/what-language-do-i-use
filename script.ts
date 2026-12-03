@@ -3,15 +3,27 @@ const ICON_TIME = 10_000;
 let icon_num = 0;
 function changing_icon() {
 	setInterval(() => {
-        const icon = document.getElementById("icon");
-        if (!(icon instanceof HTMLLinkElement)) {
+        const ICON = document.getElementById("icon");
+        if (!(ICON instanceof HTMLLinkElement)) {
             throw TypeError();
         }
-        icon.href = ICONS[++icon_num % 3]!;
+        ICON.href = ICONS[++icon_num % 3]!;
 	}, ICON_TIME);
+}
+const LANGUAGES = ["rust", "python", "c"];
+const RANDOM_CHANGE_TIME = 10;
+let language_num = 0;
+function create_random_link() {
+    const RANDOM = document.getElementById("random");
+    if (RANDOM instanceof HTMLAnchorElement) {
+        setInterval(() => {
+            `https://sbc-27-11-2026.github.io/what-language-do-i-use/${RANDOM.href = LANGUAGES[++language_num % 3]!}/`;
+        }, RANDOM_CHANGE_TIME);
+    }
 }
 
 function main() {
+    create_random_link();
 	changing_icon();
 }
 main();
